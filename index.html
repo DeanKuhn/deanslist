@@ -40,9 +40,7 @@
     </p>
     <div class="flex items-center gap-2 text-sm text-muted mt-6">
       <span>~</span>
-      <span id="last-run">Last pipeline run: </span>
-      <span>·</span>
-      <span>2 projects live, 2 completed</span>
+      <span>1 live, 1 frozen, 2 completed</span>
     </div>
   </div>
 
@@ -90,12 +88,12 @@
           <div class="flex justify-between items-center text-xs text-muted mb-4">
             <span class="uppercase tracking-widest">data engineering</span>
             <span class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-              live
+              <span class="w-1.5 h-1.5 bg-sky-300 rounded-full"></span>
+              frozen
             </span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-text">Music Growth Pipeline</h3>
-          <p class="text-sm text-muted mt-3 max-w-xl">Last.fm listener growth tracking across 37k+ artists.</p>
+          <p class="text-sm text-muted mt-3 max-w-xl">Last.fm listener growth tracked across 37k+ artists.</p>
           <p id="music-stats" class="text-sm text-muted mt-4 hidden"></p>
           <div class="flex flex-wrap gap-2 mt-4">
             <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">postgres</span>
@@ -293,9 +291,6 @@
         el.classList.remove('hidden');
       })
       .catch(() => { });
-
-    document.getElementById('last-run').textContent =
-      'Last pipeline run: ' + new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
   </script>
 
 </body>
