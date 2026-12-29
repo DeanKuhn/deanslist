@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
   <title>dean's list</title>
-  <meta name="description" content="Dean Kuhn — data engineering & machine learning portfolio">
+  <meta name="description" content="Dean Kuhn — data engineering & analytics portfolio">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,18 +30,12 @@
   <!-- Hero -->
   <div class="max-w-4xl mx-auto px-6 pt-24">
     <div class="flex items-center gap-2 text-sm text-muted">
-      <span class="inline-block w-2 h-2 bg-green-500 rounded-full shadow-[0_0_6px_rgba(74,222,128,0.6)]">
-      </span>
-      <span>data engineering & analytics &middot; Milwaukee, WI</span>
+      <span>Data Engineering, Data Analytics &middot; Milwaukee, WI</span>
     </div>
     <h1 class="font-display text-4xl md:text-7xl mt-6">Dean Kuhn</h1>
     <p class="text-muted mt-6 max-w-lg text-sm">
-      Building data pipelines that end in a live, interactive product that's easy to use.
+      Building pipelines that end in a live, interactive product that's easy to use.
     </p>
-    <div class="flex items-center gap-2 text-sm text-muted mt-6">
-      <span>~</span>
-      <span>1 live, 1 frozen, 2 completed</span>
-    </div>
   </div>
 
 
@@ -51,7 +45,6 @@
 
   <!-- Projects -->
   <div class="max-w-4xl mx-auto px-6">
-    <p class="text-xs text-muted uppercase tracking-widest mb-6">projects</p>
     <div class="space-y-6">
 
       <!-- PharmaWatch -->
@@ -59,14 +52,9 @@
         <div>
           <div class="flex justify-between items-center text-xs text-muted mb-4">
             <span class="uppercase tracking-widest">data engineering</span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-              live
-            </span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-text">PharmaWatch</h3>
-          <p class="text-sm text-muted mt-3 max-w-xl">Drug safety signals from every FDA adverse event report since 2004. Search a drug and see which reactions are reported unusually often for it.</p>
-          <p class="text-sm text-muted mt-4"><span class="text-accent">20.6M</span> cases · 11,954 drugs · 2.85M pairs scored</p>
+          <p class="text-sm text-muted mt-3 max-w-xl">Turns <span class="text-accent">20.6M</span> FDA adverse event reports spanning over 20 years into a searchable drug safety tool.</p>
           <div class="flex flex-wrap gap-2 mt-4">
             <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">duckdb</span>
             <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
@@ -87,14 +75,9 @@
         <div>
           <div class="flex justify-between items-center text-xs text-muted mb-4">
             <span class="uppercase tracking-widest">data engineering</span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 bg-sky-300 rounded-full"></span>
-              frozen
-            </span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-text">Music Growth Pipeline</h3>
-          <p class="text-sm text-muted mt-3 max-w-xl">Last.fm listener growth tracked across 37k+ artists.</p>
-          <p id="music-stats" class="text-sm text-muted mt-4 hidden"></p>
+          <p class="text-sm text-muted mt-3 max-w-xl">Last.fm listener growth tracked across 37k+ artists for 30 weeks.</p>
           <div class="flex flex-wrap gap-2 mt-4">
             <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">postgres</span>
             <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
@@ -115,7 +98,6 @@
 
   <!-- Completed projects -->
   <div class="max-w-4xl mx-auto px-6 mt-12">
-    <p class="text-xs text-muted uppercase tracking-widest mb-6">completed / archived</p>
     <div class="grid md:grid-cols-2 gap-4">
 
       <!-- KitchenSync -->
@@ -127,9 +109,8 @@
             completed
           </span>
         </div>
-        <h3 class="font-display text-base text-muted">KitchenSync</h3>
+        <h3 class="font-display text-base">KitchenSync</h3>
         <p class="text-xs text-muted mt-1">ML demand forecasting pipeline for grocery inventory optimization.</p>
-        <p id="ks-stats" class="text-xs text-muted mt-2 hidden"></p>
       </a>
 
       <!-- Package Router -->
@@ -141,9 +122,21 @@
             completed
           </span>
         </div>
-        <h3 class="font-display text-base text-muted">Package Router</h3>
+        <h3 class="font-display text-base">Package Router</h3>
         <p class="text-xs text-muted mt-1">Genetic algorithm vehicle routing with time windows and constraints.</p>
-        <p id="pr-stats" class="text-xs text-muted mt-2 hidden"></p>
+      </a>
+
+      <!-- Delta Vault-->
+      <a href="projects/delta-vault/" class="bg-bg-card border border-border rounded-lg p-4 hover:border-muted transition-colors block">
+        <div class="flex justify-between items-center text-xs text-muted mb-2">
+          <span class="uppercase tracking-widest">data modeling</span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
+            in progress
+          </span>
+        </div>
+        <h3 class="font-display text-base">Delta Vault</h3>
+        <p class="text-xs text-muted mt-1">Data Vault 2.0 pipeline on dbt and Snowflake, built as a learning project.</p>
       </a>
 
     </div>
@@ -155,9 +148,9 @@
   <div class="max-w-4xl mx-auto px-6">
     <p class="text-xs text-muted uppercase tracking-widest mb-6">about</p>
     <p class="text-sm text-muted max-w-xl leading-relaxed">
-      CS graduate based in the Milwaukee area. I enjoy solving problems that involve cleaning and transforming messy data, and displaying those insight in the form of live, interactive sites.
+      CS graduate based in the Milwaukee area. I enjoy solving problems that involve cleaning and transforming messy data, and displaying those insights in the form of live, interactive sites.
       <br><br>
-      Each of my projects run the full stack: ingestion, transformation, warehousing, and, at times, machine learning, rag, and some cloud architecture.
+      My data projects run the full stack: ingestion, transformation, warehousing, and more. Looking for a team where I can build useful products and keep learning.
     </p>
     <div class="flex flex-wrap gap-6 text-sm text-muted mt-6">
       <a href="mailto:dakuhn1138@gmail.com" class="hover:text-accent flex items-center gap-2">
@@ -257,9 +250,8 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-6 pb-12">
-    <div class="flex justify-between items-center text-xs text-muted">
+    <div class="text-center text-xs text-muted">
       <span>© 2026 deanslist.dev</span>
-      <span>Milwaukee, WI · open to remote</span>
     </div>
   </footer>
 
