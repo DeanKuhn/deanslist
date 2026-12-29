@@ -32,11 +32,6 @@
 
     <!-- Project title -->
     <div class="pt-24">
-      <div class="flex items-center gap-2 text-sm text-muted">
-        <span class="inline-block w-2 h-2 bg-green-500 rounded-full shadow-[0_0_6px_rgba(74,222,128,0.6)]">
-        </span>
-        <span>deployed & live &middot; data engineering &middot; 2026</span>
-      </div>
       <h1 class="font-display text-3xl md:text-6xl mt-6">PharmaWatch</h1>
       <div class="flex flex-wrap items-center gap-2 text-sm text-muted mt-6">
         <a href="https://github.com/deankuhn/pharmawatch" class="text-muted bg-bg-card border border-border rounded px-2 py-2 hover:border-accent">github ➚</a>
@@ -52,11 +47,11 @@
     <div>
       <p class="text-xs text-muted uppercase tracking-widest mb-6">problem solved</p>
       <p class="text-sm text-muted max-w-xl leading-relaxed">
-        AEMS (FDA Adverse Event Monitoring System, formerly FAERS) is where doctors input data when someone exhibits unusual symptoms from drug use. This data can be used to detect signal between certain drugs, reactions, and demographics.
+        AEMS (FDA Adverse Event Monitoring System, formerly FAERS) collects reports of suspected drug side effects from drug manufacturers, healthcare professionals, and consumers. Analysts use it to spot drug–reaction pairs that are reported unusually often.
         <br><br>
-        AEMS event reporting is known for being messy. Text fields are free-text and inconsistent. Duplicate rows are scattered across different quarters. It's impossible to derive any signal from a messy and inconsistent database.
+        The raw data is messy: drug names are inconsistent, and the same case can appear in multiple quarters. Left uncorrected, this can hide real signals or create false ones.
         <br><br>
-        PharmaWatch solves this by joining together all 90 quarters' worth of AEMS data, removing all duplicate rows, and normalizing messy rows, such as drug names. On the live site you can search a drug, see which reactions are reported unusually often for it, and open any drug–reaction pair for its counts and caveats. It is meant to be used by clinicians, health journalists, and analysts.
+        PharmaWatch combines 90 quarters of this data, deduplicates cases, and standardizes drug names. Search a drug to see which reactions are reported unusually often, then open any pair for its counts and caveats. It's built for drug-safety researchers, health journalists, and analysts. A signal doesn't prove that a drug caused a reaction.
       </p>
     </div>
 
@@ -139,7 +134,7 @@
         <div class="text-center text-muted text-xs">&darr;</div>
 
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          serving DuckDB <span class="text-muted text-xs ml-2">0.38 GB, on Hetzner</span>
+          serving DuckDB <span class="text-muted text-xs ml-2">0.38 GB</span>
         </div>
         <div class="text-center text-muted text-xs">&darr;</div>
 
@@ -155,7 +150,7 @@
 
     <!-- Hard parts -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">the hard parts</p>
+      <p class="text-xs text-muted uppercase tracking-widest mb-6">challenges</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
           <p class="text-sm text-text">20 years of schema drift</p>
@@ -232,9 +227,8 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-6 pb-12">
-    <div class="flex justify-between items-center text-xs text-muted">
-      <span>&copy; 2026 deanslist.dev</span>
-      <span>Milwaukee, WI &middot; open to remote</span>
+    <div class="text-center text-xs text-muted">
+      &copy; 2026 deanslist.dev
     </div>
   </footer>
 

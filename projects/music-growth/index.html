@@ -32,11 +32,6 @@
 
     <!-- Project title -->
     <div class="pt-24">
-      <div class="flex items-center gap-2 text-sm text-muted">
-        <span class="inline-block w-2 h-2 bg-sky-300 rounded-full shadow-[0_0_6px_rgba(125,211,252,0.6)]">
-        </span>
-        <span>site live, pipeline frozen &middot; data engineering &middot; 2026</span>
-      </div>
       <h1 class="font-display text-3xl md:text-6xl mt-6">Music Growth</h1>
       <div class="flex flex-wrap items-center gap-2 text-sm text-muted mt-6">
         <a href="https://github.com/deankuhn/music-growth-pipeline" class="text-muted bg-bg-card border border-border rounded px-2 py-2 hover:border-accent">github ➚</a>
@@ -49,11 +44,9 @@
 
     <!-- Project about/problem -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">problem solved</p>
+      <p class="text-xs text-muted uppercase tracking-widest mb-6">the problem</p>
       <p class="text-sm text-muted max-w-xl leading-relaxed">
-        Popular API last.fm only gives cumulative stats for artists. No growth rates, historical data, or way to compare against other artists. Music Growth solves this problem by snapshotting 37k+ artist's listener count weekly. It also captures an artist's genre, calculates their size band, and notes similar artists.
-        <br><br>
-        Music Growth Pipeline allows you to query individual artist statistics as well as overall leaderboard and genre-related data without needing to know SQL.
+        Popular API Last.fm only gives cumulative stats for artists. Music Growth solves this problem by snapshotting 37k+ artist's listener count weekly. It also captures an artist's genre, calculates their size band, and notes similar artists. The live site allows a user to query this information without needing to know SQL.
       </p>
     </div>
 
@@ -128,29 +121,21 @@
       <p class="text-xs text-muted uppercase tracking-widest mb-6">architecture</p>
       <div class="space-y-3">
 
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          Last.fm API <span class="text-muted text-xs ml-2">read-only, key auth</span>
-        </div>
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">Last.fm API</div>
         <div class="text-center text-muted text-xs">&darr; <span class="text-xs">Python snapshots</span></div>
 
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          Postgres <span class="text-muted text-xs ml-2">self-hosted on Hetzner</span>
-        </div>
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">Postgres</div>
         <div class="text-center text-muted text-xs">&darr; <span class="text-xs">dbt staging + marts</span></div>
 
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          Serving layer <span class="text-muted text-xs ml-2">pre-joined views</span>
-        </div>
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">Serving layer</div>
         <div class="text-center text-muted text-xs">&darr;</div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a href="https://music.deanslist.dev" class="block bg-bg-card border border-border hover:border-accent rounded-lg px-4 py-3 text-sm text-text text-center">
             Static web app <span class="text-xs text-green-500 ml-2">live</span>
-            <p class="text-xs text-muted mt-1">music.deanslist.dev</p>
           </a>
           <a href="https://public.tableau.com/app/profile/dean.kuhn/viz/SmallerartistsgrewfasteronLast_fm/Artistgrowthbysize" class="block bg-bg-card border border-border hover:border-accent rounded-lg px-4 py-3 text-sm text-text text-center">
             Tableau dashboard <span class="text-xs text-green-500 ml-2">live</span>
-            <p class="text-xs text-muted mt-1">public.tableau.com</p>
           </a>
         </div>
 
@@ -216,9 +201,8 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-6 pb-12">
-    <div class="flex justify-between items-center text-xs text-muted">
+    <div class="text-center text-xs text-muted">
       <span>&copy; 2026 deanslist.dev</span>
-      <span>Milwaukee, WI &middot; open to remote</span>
     </div>
   </footer>
 
@@ -251,7 +235,7 @@
 
         const q1 = data.growth_by_size_quintile[0];
         document.getElementById('quintile-window').textContent =
-          `Growth measured ${q1.window_start} → ${q1.window_end}, the same weeks for every artist.`;
+          `Growth measured ${q1.window_start} → ${q1.window_end} for all 37k+ artists.`;
 
         document.getElementById('live-data').classList.remove('hidden');
       } catch (e) { /* silently omit */}

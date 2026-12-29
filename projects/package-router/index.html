@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
-  <title>package router — dean's list</title>
+  <title>Package Router — dean's list</title>
   <meta name="description" content="Package Router — genetic algorithm vehicle routing with time windows and constraints.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,11 +32,6 @@
 
     <!-- Project title -->
     <div class="pt-24">
-      <div class="flex items-center gap-2 text-sm text-muted">
-        <span class="inline-block w-2 h-2 bg-blue-500 rounded-full">
-        </span>
-        <span>completed &middot; optimization / algorithms &middot; 2026</span>
-      </div>
       <h1 class="font-display text-3xl md:text-6xl mt-6">Package Router</h1>
       <div class="flex items-center gap-2 text-sm text-muted mt-6">
         <a href="https://github.com/DeanKuhn/ga-combined-routing-loading" class="text-muted bg-bg-card border border-border rounded px-2 py-2 hover:border-accent">github ➚</a>
@@ -53,7 +48,7 @@
         <br><br>
         The original academic solution only accounted for a set number of packages and trucks. Additionally, package loading per truck was hard-coded. This resulted in a "solution" that had zero randomness tolerance and was not scalable.
         <br><br>
-        This solution uses one genetic algorithm to solve both package loading and routing. First, configurable constraint distributions simulator random package generation, and truck counts scale automatically according to demand. The GA then tackles the bulk of the work, testing through thousands of generations which loading + route combination results in the best score (lowest fleet milage & fewest constraints violations).
+        This project uses one genetic algorithm to solve both package loading and routing. First, package destinations and deadlines are generated randomly. Then, the GA then tackles the bulk of the work, testing through thousands of generations which loading + route combination results in the best score (lowest fleet milage & fewest constraints violations).
       </p>
     </div>
 
@@ -137,7 +132,7 @@
     <div>
       <p class="text-xs text-muted uppercase tracking-widest mb-6">chromosome encoding</p>
       <p class="text-sm text-muted max-w-xl leading-relaxed mb-6">
-        A complete multi-truck routing solution is represented as a single flat array. Negative integers act as sentinels — boundaries between truck routes. Positive integers are bundle IDs. Order within each segment is the delivery sequence for that truck.
+        A complete multi-truck routing solution is represented as a single flat array. Negative integers act as sentinels, or boundaries between truck routes. Positive integers are bundle IDs. Order within each segment is the delivery sequence for that truck.
       </p>
       <div class="bg-bg-card border border-border rounded-lg p-4 overflow-x-auto">
         <svg viewBox="0 0 680 100" class="w-full" xmlns="http://www.w3.org/2000/svg">
@@ -275,9 +270,8 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-6 pb-12">
-    <div class="flex justify-between items-center text-xs text-muted">
-      <span>&copy; 2026 deanslist.dev</span>
-      <span>Milwaukee, WI &middot; open to remote</span>
+    <div class="text-center text-xs text-muted">
+      <span>© 2026 deanslist.dev</span>
     </div>
   </footer>
 

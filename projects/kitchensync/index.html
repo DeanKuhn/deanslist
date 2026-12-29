@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
-  <title>kitchensync — dean's list</title>
+  <title>KitchenSync — dean's list</title>
   <meta name="description" content="KitchenSync — ML demand forecasting pipeline for grocery inventory optimization.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,15 +32,10 @@
 
     <!-- Project title -->
     <div class="pt-24">
-      <div class="flex items-center gap-2 text-sm text-muted">
-        <span class="inline-block w-2 h-2 bg-blue-500 rounded-full">
-        </span>
-        <span>completed &middot; ml / forecasting &middot; aug&ndash;sep 2026</span>
-      </div>
       <h1 class="font-display text-3xl md:text-6xl mt-6">KitchenSync</h1>
       <div class="flex flex-wrap items-center gap-2 text-sm text-muted mt-6">
         <a href="https://github.com/deankuhn/kitchensync" class="text-muted bg-bg-card border border-border rounded px-2 py-2 hover:border-accent">github ➚</a>
-        <a href="https://kitchensync.streamlit.app" class="text-muted bg-bg-card border border-border rounded px-2 py-2 hover:border-accent">streamlit app (archived) ♕</a>
+        <a href="https://kitchensync.streamlit.app" class="text-muted bg-bg-card border border-accent rounded px-2 py-2 hover:text-accent">streamlit app ♕</a>
       </div>
     </div>
 
@@ -90,7 +85,7 @@
         Bucketing simulated store-days by weather gives a cleaner read than daily A/B comparison. On extreme temperature days, ML beats the baseline by roughly 3x a neutral day gap, clear evidence that it's exploiting the weather signal the baseline can't access.
       </p>
       <p class="text-xs text-muted max-w-xl leading-relaxed mb-6">
-        It's important to note that during simulation, daily temperatures were randomized and do not accurately represent seasonal changes. For example, Monday could be a high of 32&deg; F (0&deg; C) and Tuesday could be a high of 100&deg; F (38&deg; C).
+        It's important to note that during simulation, daily temperatures were randomized and do not accurately represent seasonal changes.
       </p>
       <div class="bg-bg-card border border-border rounded-lg overflow-x-auto">
         <table class="w-full text-xs">
@@ -108,19 +103,12 @@
           <tbody id="weather-body"></tbody>
         </table>
       </div>
-      <p class="text-xs text-muted mt-4 max-w-xl leading-relaxed">
-        While it can be noted that on rainy/snowy days the ML model's service level is a bit lower than the baseline's, overall waste is nearly half that of the baseline. Clearly, the baseline model over-suggests on rainy days and pays for it with higher waste.
-        <br><br>
-        On neutral days the picture flips: ML wastes more than the baseline. The model's edge comes from weather days, and on ordinary days it slightly over-produces.
-      </p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
     <!-- Daily A/B data -->
     <div id="live-data" class="hidden">
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">daily results</p>
-
       <p class="text-xs text-muted uppercase tracking-widest mb-3">service level %</p>
       <div class="bg-bg-card border border-border rounded-lg p-4 mb-6">
         <canvas id="chart-service" height="200"></canvas>
@@ -206,9 +194,8 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-6 pb-12">
-    <div class="flex justify-between items-center text-xs text-muted">
+    <div class="text-center text-xs text-muted">
       <span>&copy; 2026 deanslist.dev</span>
-      <span>Milwaukee, WI &middot; open to remote</span>
     </div>
   </footer>
 
