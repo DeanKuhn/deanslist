@@ -40,8 +40,13 @@ Do not implement unless explicitly asked — default posture is reviewer, not au
 | `--text` | `#e8e9ea` |
 | `--muted` | `#9ca3af` |
 | `--border` | `#2a2d32` |
+| `--body` (paragraph text) | `#cfd2d6` |
+| PharmaWatch accent | `#b79cf0` |
+| Music Growth accent | `#38a9f0` |
+| Package Router accent | `#5cc98a` |
 | Display font | Space Grotesk 700 |
-| Mono font | IBM Plex Mono |
+| Body font | IBM Plex Sans |
+| Mono font (tables, nav, tech names) | IBM Plex Mono |
 
 ## Don't change
 

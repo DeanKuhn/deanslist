@@ -6,7 +6,7 @@ Plain HTML/CSS/JS. No framework; the only build step is compiling Tailwind.
 
 - **Tailwind CSS** via CLI (`@tailwindcss/cli`, compiled at build time)
 - **Chart.js** via CDN (loaded only on pages that need charts)
-- **Google Fonts**: Space Grotesk 700, IBM Plex Mono
+- **Google Fonts**: Space Grotesk 700, IBM Plex Sans, IBM Plex Mono
 
 ## File layout
 
@@ -25,13 +25,11 @@ public/
 
 ## Live data
 
-Three projects fetch JSON client-side via `fetch()` and render with Chart.js or styled HTML. If a fetch fails, silently omit the section.
+One project fetches JSON client-side via `fetch()` and renders it with Chart.js. If the fetch fails, silently omit the section.
 
 | Project | URL | Renders |
 |---|---|---|
-| KitchenSync | `DeanKuhn/kitchensync/master/data/ab_results_v2.json` | Dual-line chart: ML vs baseline (service level %, waste rate %) |
 | VRP-TW | `DeanKuhn/ga-combined-routing-loading/main/data/ga_results.json` | Single-line chart: fitness score vs generation |
-| Music Growth | `DeanKuhn/music-growth-pipeline/main/data/pipeline_stats.json` | Styled cards/tables (no chart) |
 
 All URLs are `https://raw.githubusercontent.com/` prefixed.
 

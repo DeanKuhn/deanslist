@@ -9,17 +9,17 @@
   <meta name="description" content="PharmaWatch — drug safety signal detection over FDA adverse event data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
 </head>
 
-<body class="bg-bg text-text font-mono">
+<body class="bg-bg text-text font-sans">
 
   <!-- Nav -->
   <nav class="sticky top-0 bg-bg border-b border-border z-50">
     <div class="max-w-4xl mx-auto px-6 py-3 flex justify-between items-center">
       <a href="/" class="font-display text-accent text-lg hover:text-accent">&larr; dean's list</a>
-      <div class="flex gap-3 sm:gap-6 text-xs sm:text-sm text-muted">
+      <div class="flex gap-3 sm:gap-6 font-mono text-xs sm:text-sm text-muted">
         <a href="https://github.com/DeanKuhn" class="hover:text-accent">github</a>
         <a href="https://linkedin.com/in/deankuhn" class="hover:text-accent">linkedin</a>
         <a href="../../public/resume.pdf" class="hover:text-accent">resume</a>
@@ -28,7 +28,7 @@
   </nav>
 
   <!-- Project content -->
-  <main class="max-w-4xl mx-auto px-6">
+  <main class="theme-pharma max-w-4xl mx-auto px-6">
 
     <!-- Project title -->
     <div class="pt-24">
@@ -45,8 +45,8 @@
 
     <!-- Project about/problem -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">problem solved</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed">
+      <h2 class="font-display text-2xl text-accent mb-4">The problem</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
         AEMS (FDA Adverse Event Monitoring System, formerly FAERS) collects reports of suspected drug side effects from drug manufacturers, healthcare professionals, and consumers. Analysts use it to spot drug–reaction pairs that are reported unusually often.
         <br><br>
         The raw data is messy: drug names are inconsistent, and the same case can appear in multiple quarters. Left uncorrected, this can hide real signals or create false ones.
@@ -57,36 +57,10 @@
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
-    <!-- Numbers -->
-    <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">by the numbers</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">reports</p>
-          <p class="text-lg text-text mt-1">24.8M <span class="text-muted">&rarr;</span> 20.6M</p>
-          <p class="text-xs text-muted mt-1">raw reports &rarr; cases after dedup</p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">drugs</p>
-          <p class="text-lg text-text mt-1">139,460 <span class="text-muted">&rarr;</span> 11,954</p>
-          <p class="text-xs text-muted mt-1">spellings &rarr; cleaned names</p>
-          <p class="text-lg text-text mt-2">11,954 <span class="text-muted">&rarr;</span> 8,440</p>
-          <p class="text-xs text-muted mt-1">cleaned names &rarr; matched to RxNorm</p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">signals</p>
-          <p class="text-lg text-text mt-1">2.85M</p>
-          <p class="text-xs text-muted mt-1">drug–reaction pairs scored</p>
-        </div>
-      </div>
-    </div>
-
-    <hr class="max-w-4xl mx-auto my-12 border-border">
-
     <!-- Screenshot -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">the live site</p>
-      <a href="https://pharma.deanslist.dev">
+      <h2 class="font-display text-2xl text-accent mb-4">The live site</h2>
+      <a href="https://pharma.deanslist.dev" class="block max-w-md">
         <img src="../../public/images/pharmawatch-detail.png" alt="PharmaWatch pair detail page: ranitidine and colorectal cancer, with lawyer-reported cases highlighted in the quarterly chart" class="w-full rounded-lg border border-border hover:border-accent">
       </a>
       <p class="text-xs text-muted mt-3">Pair detail page: ranitidine &rarr; colorectal cancer, with lawyer-reported cases highlighted.</p>
@@ -94,131 +68,89 @@
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
+    <!-- Numbers -->
+    <div>
+      <h2 class="font-display text-2xl text-accent mb-4">By the numbers</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-2xl text-accent">20.6M</p>
+          <p class="text-sm text-muted mt-1">side effect reports</p>
+        </div>
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-2xl text-text">20+ years</p>
+          <p class="text-sm text-muted mt-1">of FDA data</p>
+        </div>
+        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-2xl text-text">390</p>
+          <p class="text-sm text-muted mt-1">spellings of a single drug, matched to one name</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="max-w-4xl mx-auto my-12 border-border">
+
     <!-- Power BI -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">power bi report</p>
+      <h2 class="font-display text-2xl text-accent mb-4">Power BI report</h2>
       <div class="hidden sm:block aspect-video">
         <iframe title="PharmaWatch Power BI report" src="https://app.powerbi.com/view?r=eyJrIjoiMTNhZjAwOGItY2VjNC00NDExLTg3ODktOGZiYjE2ZDNiNGRmIiwidCI6ImY4NjQ4NjU0LWY1MWEtNDBjZC1hMGEwLTc5NzFiMWFhNmVkMiJ9" class="w-full h-full rounded-lg border border-border" frameborder="0" allowFullScreen="true"></iframe>
       </div>
       <p class="text-xs text-muted mt-3">
-        Four pages over the serving layer: Overview, Drug explorer, Litigation lens, and Why IC025.
+        Four pages: an overview, a drug explorer, lawyer-driven reports, and how the scores work.
         <a href="https://app.powerbi.com/view?r=eyJrIjoiMTNhZjAwOGItY2VjNC00NDExLTg3ODktOGZiYjE2ZDNiNGRmIiwidCI6ImY4NjQ4NjU0LWY1MWEtNDBjZC1hMGEwLTc5NzFiMWFhNmVkMiJ9" class="text-accent hover:underline">Open full screen ➚</a>
       </p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
-    <!-- Architecture -->
-    <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">architecture</p>
-      <div class="space-y-3">
-
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          AEMS quarterly extracts <span class="text-muted text-xs ml-2">2004 to present</span>
-        </div>
-        <div class="text-center text-muted text-xs">&darr;</div>
-
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          Python pipeline <span class="text-muted text-xs ml-2">parse, dedup, validate</span>
-        </div>
-        <div class="text-center text-muted text-xs">&darr;</div>
-
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          raw Parquet <span class="text-muted text-xs ml-2">immutable, Cloudflare R2</span>
-        </div>
-        <div class="text-center text-muted text-xs">&darr; <span class="text-xs">+ RxNav API</span></div>
-
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          dbt-duckdb <span class="text-muted text-xs ml-2">drug identity, star schema, IC025 signals</span>
-        </div>
-        <div class="text-center text-muted text-xs">&darr;</div>
-
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
-          serving DuckDB <span class="text-muted text-xs ml-2">0.38 GB</span>
-        </div>
-        <div class="text-center text-muted text-xs">&darr;</div>
-
-        <a href="https://pharma.deanslist.dev" class="block bg-bg-card border border-accent rounded-lg px-4 py-3 text-sm text-text text-center">
-          FastAPI + Jinja <span class="text-xs text-green-500 ml-2">live</span>
-          <p class="text-xs text-muted mt-1">pharma.deanslist.dev</p>
-        </a>
-
-      </div>
-    </div>
-
-    <hr class="max-w-4xl mx-auto my-12 border-border">
-
     <!-- Hard parts -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">challenges</p>
+      <h2 class="font-display text-2xl text-accent mb-4">Challenges</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-sm text-text">20 years of schema drift</p>
-          <p class="text-xs text-muted mt-2 leading-relaxed">AEMS changed file names, column layouts, and delimiters several times, with broken rows along the way. Every era maps to one schema, and only the latest version of each case is kept.</p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
           <p class="text-sm text-text">One drug, 390 spellings</p>
-          <p class="text-xs text-muted mt-2 leading-relaxed">Drug names are free text. Each one resolves to its set of RxNorm ingredients, so brands, generics, salt forms, and typos collapse into one drug.</p>
+          <p class="text-sm text-body mt-2 leading-relaxed">Drug names are free text. Each one is matched to its ingredients, so brands, generics, salt forms, and typos collapse into one drug.</p>
         </div>
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-sm text-text">Ranking by IC025, not PRR</p>
-          <p class="text-xs text-muted mt-2 leading-relaxed">PRR and ROR blow up on small counts. Signals are ranked by IC025, a shrunk lower bound that rewards evidence over ratio.</p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-sm text-text">Lawyer bursts</p>
-          <p class="text-xs text-muted mt-2 leading-relaxed">Litigation floods AEMS with real but stimulated reports. They're flagged, not dropped: each pair shows its lawyer-reported share and a score recomputed without them.</p>
+          <p class="text-sm text-text">Lawyer-driven reports</p>
+          <p class="text-sm text-body mt-2 leading-relaxed">Lawsuits prompt waves of reports that can make a drug look worse than it is. They're flagged, not dropped: each pair shows the share reported by lawyers and a score without them.</p>
         </div>
       </div>
       <p class="text-xs text-muted mt-4">
-        Each of these is walked through with real numbers on the
+        Both are explained with real numbers on the
         <a href="https://pharma.deanslist.dev/methodology" class="text-accent hover:underline">how it works page ➚</a>
       </p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
-    <!-- Stack -->
+    <!-- How it's built -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">⛁ stack ⛃</p>
-      <div class="space-y-4">
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">languages</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">python</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sql</span>
-          </div>
+      <h2 class="font-display text-2xl text-accent mb-4">How it's built</h2>
+      <div class="flex flex-col md:flex-row gap-2 text-center">
+        <div class="flex-1 bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-sm text-text">FDA reports</p>
+          <p class="text-xs text-muted mt-1">quarterly files since 2004</p>
         </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">ingestion & transformation</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">duckdb</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">polars</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">dbt</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">rxnav api</span>
-          </div>
+        <span class="self-center text-muted"><span class="md:hidden">&darr;</span><span class="hidden md:inline">&rarr;</span></span>
+        <div class="flex-1 bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-sm text-text">Clean</p>
+          <p class="text-xs text-muted mt-1">Python removes duplicates</p>
         </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">infra & storage</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">parquet</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">cloudflare r2</span>
-          </div>
+        <span class="self-center text-muted"><span class="md:hidden">&darr;</span><span class="hidden md:inline">&rarr;</span></span>
+        <div class="flex-1 bg-bg-card border border-border rounded-lg px-4 py-3">
+          <p class="text-sm text-text">Match and score</p>
+          <p class="text-xs text-muted mt-1">dbt and DuckDB</p>
         </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">frontend & hosting</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">fastapi</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">jinja</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">hetzner</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">bi & reporting</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">power bi</span>
-          </div>
-        </div>
+        <span class="self-center text-muted"><span class="md:hidden">&darr;</span><span class="hidden md:inline">&rarr;</span></span>
+        <a href="https://pharma.deanslist.dev" class="flex-1 bg-bg-card border border-accent rounded-lg px-4 py-3">
+          <p class="text-sm text-text">Live site</p>
+          <p class="text-xs text-muted mt-1">FastAPI</p>
+        </a>
       </div>
+      <p class="text-base text-body max-w-xl leading-relaxed mt-6">
+        Python, SQL, DuckDB, dbt, Polars, Parquet, Cloudflare R2, FastAPI, Jinja, Hetzner, and Power BI.
+      </p>
     </div>
 
   </main>

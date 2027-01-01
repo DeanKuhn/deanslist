@@ -9,17 +9,17 @@
   <meta name="description" content="Dean Kuhn — data engineering & analytics portfolio">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-bg text-text font-mono">
+<body class="bg-bg text-text font-sans">
 
   <!-- Nav -->
   <nav class="sticky top-0 bg-bg border-b border-border z-50">
     <div class="max-w-4xl mx-auto px-6 py-3 flex justify-between items-center">
       <span class="font-display text-accent text-lg">dean's list</span>
-      <div class="flex gap-3 sm:gap-6 text-xs sm:text-sm text-muted">
+      <div class="flex gap-3 sm:gap-6 font-mono text-xs sm:text-sm text-muted">
         <a href="https://github.com/DeanKuhn" class="hover:text-accent">github</a>
         <a href="https://linkedin.com/in/deankuhn" class="hover:text-accent">linkedin</a>
         <a href="public/resume.pdf" class="hover:text-accent">resume</a>
@@ -33,7 +33,7 @@
       <span>Data Engineering, Data Analytics &middot; Milwaukee, WI</span>
     </div>
     <h1 class="font-display text-4xl md:text-7xl mt-6">Dean Kuhn</h1>
-    <p class="text-muted mt-6 max-w-lg text-sm">
+    <p class="text-body mt-6 max-w-lg text-base">
       Building pipelines that end in a live, interactive product that's easy to use.
     </p>
   </div>
@@ -45,7 +45,7 @@
 
   <!-- Projects -->
   <div class="max-w-4xl mx-auto px-6">
-    <p class="text-xs text-muted uppercase tracking-widest mb-6">projects</p>
+    <h2 class="font-display text-2xl text-accent mb-4">Projects</h2>
     <div class="space-y-6">
 
       <!-- PharmaWatch -->
@@ -55,11 +55,11 @@
             <span class="uppercase tracking-widest">data engineering</span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-text">PharmaWatch</h3>
-          <p class="text-sm text-muted mt-3 max-w-xl">Turns <span class="text-accent">20.6M</span> FDA adverse event reports spanning over 20 years into a searchable drug safety tool.</p>
+          <p class="text-base text-body mt-3 max-w-xl">Turns <span class="text-accent">20.6M</span> FDA adverse event reports spanning over 20 years into a searchable drug safety tool.</p>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">duckdb</span>
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">fastapi</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">duckdb</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">fastapi</span>
           </div>
           <div class="flex flex-wrap gap-2 text-sm mt-6">
             <a href="projects/pharmawatch/" class="text-muted bg-bg border border-border rounded px-2 py-2 hover:border-accent">details &rarr;</a>
@@ -67,7 +67,7 @@
           </div>
         </div>
         <a href="https://pharma.deanslist.dev/drugs/c09036bcbf72a13c997c5be9c68aa167/signals/COLORECTAL%20CANCER%20STAGE%20III" class="block mt-6 md:mt-0">
-          <img src="public/images/pharmawatch-detail.png" alt="PharmaWatch pair detail page: ranitidine and colorectal cancer, with case counts and IC025 scores" class="w-full h-56 md:h-full object-cover object-top rounded border border-border">
+          <img src="public/images/pharmawatch-detail.png" alt="PharmaWatch pair detail page: ranitidine and colorectal cancer, with case counts and IC025 scores" class="w-full aspect-4/3 object-cover object-[50%_30%] rounded border border-border">
         </a>
       </div>
 
@@ -78,11 +78,11 @@
             <span class="uppercase tracking-widest">data engineering</span>
           </div>
           <h3 class="font-display text-2xl md:text-3xl text-text">Music Growth Pipeline</h3>
-          <p class="text-sm text-muted mt-3 max-w-xl">Last.fm listener growth tracked across 37k+ artists for 30 weeks.</p>
+          <p class="text-base text-body mt-3 max-w-xl">Last.fm listener growth tracked across 37k+ artists for 30 weeks.</p>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">postgres</span>
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
-            <span class="text-xs text-muted bg-bg border border-border rounded px-2 py-2">python</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">postgres</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">dbt</span>
+            <span class="font-mono text-xs text-muted bg-bg border border-border rounded px-2 py-2">python</span>
           </div>
           <div class="flex flex-wrap gap-2 text-sm mt-6">
             <a href="projects/music-growth/" class="text-muted bg-bg border border-border rounded px-2 py-2 hover:border-accent">details &rarr;</a>
@@ -90,7 +90,7 @@
           </div>
         </div>
         <a href="https://music.deanslist.dev/artist/?slug=5788-ridgeclub" class="block mt-6 md:mt-0">
-          <img src="public/images/music-growth-detail.png" alt="Music Growth artist page: listener count, total growth, and a weekly listener chart" class="w-full h-56 md:h-full object-cover object-top rounded border border-border">
+          <img src="public/images/music-growth-detail.png" alt="Music Growth artist page: listener count, total growth, and a weekly listener chart" class="w-full aspect-4/3 object-cover object-top rounded border border-border">
         </a>
       </div>
 
@@ -111,7 +111,7 @@
           </span>
         </div>
         <h3 class="font-display text-base">KitchenSync</h3>
-        <p class="text-xs text-muted mt-1">ML demand forecasting pipeline for grocery inventory optimization.</p>
+        <p class="text-sm text-body mt-1">Tests whether knowing the weather helps a store decide how much food to make.</p>
       </a>
 
       <!-- Package Router -->
@@ -124,20 +124,7 @@
           </span>
         </div>
         <h3 class="font-display text-base">Package Router</h3>
-        <p class="text-xs text-muted mt-1">Genetic algorithm vehicle routing with time windows and constraints.</p>
-      </a>
-
-      <!-- Delta Vault-->
-      <a href="projects/delta-vault/" class="bg-bg-card border border-border rounded-lg p-4 hover:border-muted transition-colors block">
-        <div class="flex justify-between items-center text-xs text-muted mb-2">
-          <span class="uppercase tracking-widest">data modeling</span>
-          <span class="flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
-            in progress
-          </span>
-        </div>
-        <h3 class="font-display text-base">Delta Vault</h3>
-        <p class="text-xs text-muted mt-1">Data Vault 2.0 pipeline on dbt and Snowflake, built as a learning project.</p>
+        <p class="text-sm text-body mt-1">Genetic algorithm vehicle routing with time windows and constraints.</p>
       </a>
 
     </div>
@@ -147,8 +134,8 @@
 
   <!-- About -->
   <div class="max-w-4xl mx-auto px-6">
-    <p class="text-xs text-muted uppercase tracking-widest mb-6">about</p>
-    <p class="text-sm text-muted max-w-xl leading-relaxed">
+    <h2 class="font-display text-2xl text-accent mb-4">About</h2>
+    <p class="text-base text-body max-w-xl leading-relaxed">
       CS graduate based in the Milwaukee area. I enjoy solving problems that involve cleaning and transforming messy data, and displaying those insights in the form of live, interactive sites.
       <br><br>
       My data projects run the full stack: ingestion, transformation, warehousing, and more. Looking for a team where I can build useful products and keep learning.
@@ -185,62 +172,62 @@
 
   <!-- Stack -->
   <div class="max-w-4xl mx-auto px-6">
-    <p class="text-xs text-muted uppercase tracking-widest mb-6">⛁ stack ⛃</p>
+    <h2 class="font-display text-2xl text-accent mb-4">Stack</h2>
     <div class="space-y-4">
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">languages</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">python</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sql</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">python</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sql</span>
         </div>
       </div>
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">data & storage</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">postgresql</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">snowflake</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">duckdb</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sqlite</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">dbt</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">polars</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">postgresql</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">snowflake</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">duckdb</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sqlite</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">dbt</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">polars</span>
         </div>
       </div>
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">ml</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">lightgbm</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">scikit-learn</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">lightgbm</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">scikit-learn</span>
         </div>
       </div>
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">frontend</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">tailwind css</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">streamlit</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">power bi</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">tailwind css</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">streamlit</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">power bi</span>
         </div>
       </div>
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">infra</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">github actions</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">aws ec2</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">linux</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">fastapi</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">playwright</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">github actions</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">aws ec2</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">linux</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">fastapi</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">playwright</span>
         </div>
       </div>
 
       <div>
         <p class="text-xs text-muted uppercase tracking-widest mb-2">modeling</p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">Kimball star schema</span>
-          <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">Data Vault 2.0</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">Kimball star schema</span>
+          <span class="font-mono text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">Data Vault 2.0</span>
         </div>
       </div>
 

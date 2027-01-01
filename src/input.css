@@ -7,6 +7,13 @@
   --color-text: #e8e9ea;
   --color-muted: #9ca3af;
   --color-border: #2a2d32;
+  --color-body: #cfd2d6;
   --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
+
+/* Each project page swaps the accent for its own color */
+.theme-pharma { --color-accent: #b79cf0; }
+.theme-music { --color-accent: #38a9f0; }
+.theme-router { --color-accent: #5cc98a; }

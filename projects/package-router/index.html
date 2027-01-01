@@ -9,17 +9,17 @@
   <meta name="description" content="Package Router — genetic algorithm vehicle routing with time windows and constraints.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
 </head>
 
-<body class="bg-bg text-text font-mono">
+<body class="bg-bg text-text font-sans">
 
   <!-- Nav -->
   <nav class="sticky top-0 bg-bg border-b border-border z-50">
     <div class="max-w-4xl mx-auto px-6 py-3 flex justify-between items-center">
       <a href="/" class="font-display text-accent text-lg hover:text-accent">&larr; dean's list</a>
-      <div class="flex gap-3 sm:gap-6 text-xs sm:text-sm text-muted">
+      <div class="flex gap-3 sm:gap-6 font-mono text-xs sm:text-sm text-muted">
         <a href="https://github.com/DeanKuhn" class="hover:text-accent">github</a>
         <a href="https://linkedin.com/in/deankuhn" class="hover:text-accent">linkedin</a>
         <a href="../../public/resume.pdf" class="hover:text-accent">resume</a>
@@ -28,7 +28,7 @@
   </nav>
 
   <!-- Project content -->
-  <main class="max-w-4xl mx-auto px-6">
+  <main class="theme-router max-w-4xl mx-auto px-6">
 
     <!-- Project title -->
     <div class="pt-24">
@@ -42,13 +42,13 @@
 
     <!-- Project about/problem -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">problem solved</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed">
+      <h2 class="font-display text-2xl text-accent mb-4">The problem</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
         This package routing system is a rebuild of a previous academic project.
         <br><br>
         The original academic solution only accounted for a set number of packages and trucks. Additionally, package loading per truck was hard-coded. This resulted in a "solution" that had zero randomness tolerance and was not scalable.
         <br><br>
-        This project uses one genetic algorithm to solve both package loading and routing. First, package destinations and deadlines are generated randomly. Then, the GA then tackles the bulk of the work, testing through thousands of generations which loading + route combination results in the best score (lowest fleet milage & fewest constraints violations).
+        This project uses one genetic algorithm to solve both package loading and routing. First, package destinations and deadlines are generated randomly. Then the GA tackles the bulk of the work, testing through thousands of generations which loading + route combination results in the best score (lowest fleet mileage & fewest constraint violations).
       </p>
     </div>
 
@@ -56,24 +56,20 @@
 
     <!-- Live GA data -->
     <div id="live-data" class="hidden">
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">ga run results</p>
+      <h2 class="font-display text-2xl text-accent mb-4">Results</h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">packages routed</p>
-          <p id="stat-packages" class="text-lg text-text mt-1"></p>
+          <p class="text-2xl text-text" id="stat-packages"></p>
+          <p class="text-sm text-muted mt-1">packages delivered</p>
         </div>
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">converged at gen</p>
-          <p id="stat-gen" class="text-lg text-text mt-1"></p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">fleet mileage</p>
-          <p id="stat-mileage" class="text-lg text-text mt-1"></p>
+          <p class="text-2xl text-accent" id="stat-mileage"></p>
+          <p class="text-sm text-muted mt-1">driven by the whole fleet</p>
         </div>
       </div>
 
-      <p class="text-xs text-muted uppercase tracking-widest mb-3">fitness score vs generation</p>
+      <p class="text-xs text-muted uppercase tracking-widest mb-3">route score by generation (lower is better)</p>
       <div class="bg-bg-card border border-border rounded-lg p-4">
         <canvas id="chart-fitness" height="200"></canvas>
       </div>
@@ -83,7 +79,7 @@
 
     <!-- Architecture -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">algorithm pipeline</p>
+      <h2 class="font-display text-2xl text-accent mb-4">Algorithm pipeline</h2>
       <div class="space-y-3">
 
         <div class="bg-bg-card border border-border rounded-lg px-4 py-3 text-sm text-text text-center">
@@ -130,8 +126,8 @@
 
     <!-- Chromosome encoding -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">chromosome encoding</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed mb-6">
+      <h2 class="font-display text-2xl text-accent mb-4">Chromosome encoding</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed mb-6">
         A complete multi-truck routing solution is represented as a single flat array. Negative integers act as sentinels, or boundaries between truck routes. Positive integers are bundle IDs. Order within each segment is the delivery sequence for that truck.
       </p>
       <div class="bg-bg-card border border-border rounded-lg p-4 overflow-x-auto">
@@ -146,7 +142,7 @@
 
             .cell-sentinel {
               fill: #15171a;
-              stroke: #f06a00;
+              stroke: #5cc98a;
               stroke-width: 1.5;
               rx: 4;
             }
@@ -158,7 +154,7 @@
             }
 
             .val-sentinel {
-              fill: #f06a00;
+              fill: #5cc98a;
               font-family: 'IBM Plex Mono', monospace;
               font-size: 14px;
             }
@@ -224,45 +220,8 @@
 
     <!-- Stack -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">⛁ stack ⛃</p>
-      <div class="space-y-4">
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">languages</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">python</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">algorithm</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">genetic algorithm</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">vrp-tw</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">core concepts</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">chromosome encoding</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">tournament selection</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">ordered crossover</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">adaptive mutation</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">cli</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">argparse</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">colorama</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">testing & tooling</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">pytest</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">uv</span>
-          </div>
-        </div>
-      </div>
+      <h2 class="font-display text-2xl text-accent mb-4">Stack</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">Python, pytest, and uv.</p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
@@ -284,8 +243,7 @@
         const data = await res.json();
 
         document.getElementById('stat-packages').textContent = data.parameters.packages;
-        document.getElementById('stat-gen').textContent = data.convergence[data.convergence.length - 1].generation.toLocaleString();
-        document.getElementById('stat-mileage').textContent = data.summary.total_fleet_mileage.toFixed(1) + ' mi';
+        document.getElementById('stat-mileage').textContent = data.summary.total_fleet_mileage.toFixed(1) + ' miles';
 
         const labels = data.convergence.map(d => d.generation);
         const scores = data.convergence.map(d => d.score);
@@ -297,7 +255,7 @@
             datasets: [{
               label: 'Fitness score',
               data: scores,
-              borderColor: '#f06a00',
+              borderColor: '#5cc98a',
               tension: 0.3,
               pointRadius: 0,
               borderWidth: 2,

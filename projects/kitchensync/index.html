@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
   <title>KitchenSync — dean's list</title>
-  <meta name="description" content="KitchenSync — ML demand forecasting pipeline for grocery inventory optimization.">
+  <meta name="description" content="KitchenSync — Tests whether knowing the weather helps a store decide how much food to make.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
 </head>
 
-<body class="bg-bg text-text font-mono">
+<body class="bg-bg text-text font-sans">
 
   <!-- Nav -->
   <nav class="sticky top-0 bg-bg border-b border-border z-50">
     <div class="max-w-4xl mx-auto px-6 py-3 flex justify-between items-center">
       <a href="/" class="font-display text-accent text-lg hover:text-accent">&larr; dean's list</a>
-      <div class="flex gap-3 sm:gap-6 text-xs sm:text-sm text-muted">
+      <div class="flex gap-3 sm:gap-6 font-mono text-xs sm:text-sm text-muted">
         <a href="https://github.com/DeanKuhn" class="hover:text-accent">github</a>
         <a href="https://linkedin.com/in/deankuhn" class="hover:text-accent">linkedin</a>
         <a href="../../public/resume.pdf" class="hover:text-accent">resume</a>
@@ -41,152 +41,101 @@
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
-    <!-- Project about/problem -->
+    <!-- Why -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">the experiment</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed">
-        As a Kwik Trip coworker, I use Kwik Trip's Kitchen Production System (KPS) daily. KPS forecasts how much food to make, but it doesn't account for the weather. Unusually high/low temperatures along with precipitation have a direct impact on customer turnout.
+      <h2 class="font-display text-2xl text-accent mb-4">Why I built it</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
+        I used to work at Kwik Trip, where a system called KPS forecasts how much food to make. I used it daily, and it doesn't account for the weather, even though heat, cold, and rain all change how many customers come in.
         <br><br>
-        KitchenSync tested whether a weather-aware LightGBM forecast beats a KPS-style baseline. Both ran side by side on simulated stores for 34 days, compared on service level (customers who got food) and waste.
+        KitchenSync tests whether a machine learning model that knows the weather can beat a forecast based on historical averages.
       </p>
+      <a href="https://kitchensync.streamlit.app" class="block max-w-md mt-6">
+        <img src="../../public/images/kitchensync-dashboard.png" alt="KitchenSync dashboard: a kitchen production queue listing each item, how many to make, and missed demand highlighted in orange" class="w-full rounded-lg border border-border hover:border-accent">
+      </a>
+      <p class="text-xs text-muted mt-3">The dashboard tells employees what to make and flags items that ran out.</p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
     <!-- Findings -->
-    <div id="findings" class="hidden">
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">findings</p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">service level</p>
-          <p id="stat-service" class="text-lg text-text mt-1"></p>
-          <p id="stat-service-base" class="text-xs text-muted mt-1"></p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">waste rate</p>
-          <p id="stat-waste" class="text-lg text-text mt-1"></p>
-          <p id="stat-waste-base" class="text-xs text-muted mt-1"></p>
-        </div>
-        <div class="bg-bg-card border border-border rounded-lg px-4 py-3">
-          <p class="text-xs text-muted uppercase tracking-widest">days run</p>
-          <p id="stat-days" class="text-lg text-text mt-1"></p>
-          <p class="text-xs text-muted mt-1">ML vs baseline, seeded by date</p>
-        </div>
-      </div>
-    </div>
-
-    <hr class="max-w-4xl mx-auto my-12 border-border">
-
-    <!-- Weather-bucketed results -->
-    <div id="weather-results" class="hidden">
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">results by weather bucket</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed mb-6">
-        Bucketing simulated store-days by weather gives a cleaner read than daily A/B comparison. On extreme temperature days, ML beats the baseline by roughly 3x a neutral day gap, clear evidence that it's exploiting the weather signal the baseline can't access.
+    <div>
+      <h2 class="font-display text-2xl text-accent mb-4">What I found</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
+        The model beat historical averages on hot and cold days. On rainy or snowy days it met slightly less demand but wasted about half as much. On neutral days it met slightly more demand but wasted more, so a simple average may be good enough.
       </p>
-      <p class="text-xs text-muted max-w-xl leading-relaxed mb-6">
-        It's important to note that during simulation, daily temperatures were randomized and do not accurately represent seasonal changes.
-      </p>
-      <div class="bg-bg-card border border-border rounded-lg overflow-x-auto">
-        <table class="w-full text-xs">
-          <thead>
-            <tr class="text-muted uppercase tracking-widest border-b border-border">
-              <th class="text-left px-4 py-3 font-normal">bucket</th>
-              <th class="text-right px-4 py-3 font-normal">store-days</th>
-              <th class="text-right px-4 py-3 font-normal">ml svc lvl</th>
-              <th class="text-right px-4 py-3 font-normal">baseline</th>
-              <th class="text-right px-4 py-3 font-normal">gap</th>
-              <th class="text-right px-4 py-3 font-normal">ml waste</th>
-              <th class="text-right px-4 py-3 font-normal">base waste</th>
+      <div class="bg-bg-card border border-border rounded-lg overflow-x-auto mt-6">
+        <table class="w-full font-mono text-xs">
+          <thead class="text-muted">
+            <tr>
+              <th rowspan="2" scope="col" class="text-left align-bottom px-4 py-2 font-normal">weather</th>
+              <th colspan="2" scope="colgroup" class="text-center px-4 py-2 font-normal border-l border-b border-border">demand met</th>
+              <th colspan="2" scope="colgroup" class="text-center px-4 py-2 font-normal border-l border-b border-border">food wasted per $100 of sales</th>
+            </tr>
+            <tr>
+              <th scope="col" class="text-center px-4 py-2 font-normal border-l border-border">model</th>
+              <th scope="col" class="text-center px-4 py-2 font-normal">average</th>
+              <th scope="col" class="text-center px-4 py-2 font-normal border-l border-border">model</th>
+              <th scope="col" class="text-center px-4 py-2 font-normal">average</th>
             </tr>
           </thead>
-          <tbody id="weather-body"></tbody>
+          <tbody>
+            <tr class="border-t border-border">
+              <td class="px-4 py-3 text-text whitespace-nowrap">Hot</td>
+              <td class="px-4 py-3 text-center text-green-500 border-l border-border">97.4%</td>
+              <td class="px-4 py-3 text-center text-text">95.4%</td>
+              <td class="px-4 py-3 text-center text-text border-l border-border">$7.49</td>
+              <td class="px-4 py-3 text-center text-text">$9.12</td>
+            </tr>
+            <tr class="border-t border-border">
+              <td class="px-4 py-3 text-text whitespace-nowrap">Cold</td>
+              <td class="px-4 py-3 text-center text-green-500 border-l border-border">97.1%</td>
+              <td class="px-4 py-3 text-center text-text">95.1%</td>
+              <td class="px-4 py-3 text-center text-text border-l border-border">$8.42</td>
+              <td class="px-4 py-3 text-center text-text">$9.51</td>
+            </tr>
+            <tr class="border-t border-border">
+              <td class="px-4 py-3 text-text whitespace-nowrap">Rain or snow</td>
+              <td class="px-4 py-3 text-center text-text border-l border-border">96.4%</td>
+              <td class="px-4 py-3 text-center text-text">97.0%</td>
+              <td class="px-4 py-3 text-center text-green-500 border-l border-border">$9.84</td>
+              <td class="px-4 py-3 text-center text-red-400">$18.28</td>
+            </tr>
+            <tr class="border-t border-border">
+              <td class="px-4 py-3 text-text whitespace-nowrap">Neutral</td>
+              <td class="px-4 py-3 text-center text-text border-l border-border">97.1%</td>
+              <td class="px-4 py-3 text-center text-text">96.4%</td>
+              <td class="px-4 py-3 text-center text-text border-l border-border">$7.66</td>
+              <td class="px-4 py-3 text-center text-text">$5.88</td>
+            </tr>
+          </tbody>
         </table>
       </div>
-    </div>
-
-    <hr class="max-w-4xl mx-auto my-12 border-border">
-
-    <!-- Daily A/B data -->
-    <div id="live-data" class="hidden">
-      <p class="text-xs text-muted uppercase tracking-widest mb-3">service level %</p>
-      <div class="bg-bg-card border border-border rounded-lg p-4 mb-6">
-        <canvas id="chart-service" height="200"></canvas>
-      </div>
-
-      <p class="text-xs text-muted uppercase tracking-widest mb-3">waste rate %</p>
-      <div class="bg-bg-card border border-border rounded-lg p-4">
-        <canvas id="chart-waste" height="200"></canvas>
-      </div>
-    </div>
-
-    <hr class="max-w-4xl mx-auto my-12 border-border">
-
-    <!-- How it ran -->
-    <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">how it ran</p>
-      <p class="text-sm text-muted max-w-xl leading-relaxed">
-        A POS simulator generated weather-shaped demand (Poisson arrivals, FIFO batches) into Postgres every 5 minutes. A nightly cron on EC2 rebuilt features and compared ML against the baseline, committing the results as JSON, which is what this page reads. A
-        <a href="https://kitchensync.streamlit.app" class="hover:text-accent">Streamlit dashboard</a>
-        showed the kitchen queues while it ran.
+      <p class="text-xs text-muted mt-3">12 simulated stores over 60 days. Color marks the biggest gaps.</p>
+      <p class="text-base text-body max-w-xl leading-relaxed mt-6">
+        This was a simulation. My first version showed only a small lead, so I made the weather effects stronger. The model also knew each day's exact weather. This shows it can learn a weather pattern, not that it would do this well in a real store.
       </p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
 
-    <!-- Stack -->
+    <!-- Lesson -->
     <div>
-      <p class="text-xs text-muted uppercase tracking-widest mb-6">⛁ stack ⛃</p>
-      <div class="space-y-4">
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">languages</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">python</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">sql</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">ml</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">lightgbm</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">simulation</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">asyncio</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">poisson</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">db & storage</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">postgres</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">neon</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">dashboard</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">streamlit</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">infra</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">ec2</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">systemd</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">cron</span>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-muted uppercase tracking-widest mb-2">config & tooling</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">yaml</span>
-            <span class="text-xs text-muted bg-bg-card border border-border rounded px-2 py-1">uv</span>
-          </div>
-        </div>
-      </div>
+      <h2 class="font-display text-2xl text-accent mb-4">What I learned</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
+        The data you feed a model matters more than the model itself.
+      </p>
+    </div>
+
+    <hr class="max-w-4xl mx-auto my-12 border-border">
+
+    <!-- Build -->
+    <div>
+      <h2 class="font-display text-2xl text-accent mb-4">How I built it</h2>
+      <p class="text-base text-body max-w-xl leading-relaxed">
+        I wrote a point-of-sale simulator in Python to generate sales, then trained a LightGBM model to forecast them. A Streamlit dashboard shows what employees would see if they used the system.
+        <br><br>
+        Python, SQL, Postgres, LightGBM, Streamlit, and AWS EC2.
+      </p>
     </div>
 
     <hr class="max-w-4xl mx-auto my-12 border-border">
@@ -198,152 +147,6 @@
       <span>&copy; 2026 deanslist.dev</span>
     </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-  <script>
-    (async function () {
-      try {
-        const res = await fetch('https://raw.githubusercontent.com/DeanKuhn/kitchensync/master/data/ab_results_v2.json');
-        if (!res.ok) return;
-        const data = await res.json();
-
-        const c = data.cumulative;
-        document.getElementById('stat-days').textContent = c.days_run;
-        document.getElementById('stat-service').textContent = 'ML ' + c.ml_avg_service_level.toFixed(1) + '%';
-        document.getElementById('stat-service-base').textContent = 'baseline ' + c.base_avg_service_level.toFixed(1) + '%';
-        document.getElementById('stat-waste').textContent = 'ML ' + c.ml_avg_waste_pct.toFixed(1) + '%';
-        document.getElementById('stat-waste-base').textContent = 'baseline ' + c.baseline_avg_waste_pct.toFixed(1) + '%';
-
-        const labels = data.daily.map(d => {
-          const dt = new Date(d.date + 'T00:00:00');
-          return dt.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
-        });
-
-        const svc = d => d.units_sold / (d.units_sold + d.stockouts) * 100;
-        const waste = d => d.units_wasted / (d.units_sold + d.units_wasted) * 100;
-
-        const shared = {
-          tension: 0.3,
-          pointRadius: 0,
-          borderWidth: 2,
-        };
-
-        const sharedOptions = {
-          responsive: true,
-          interaction: {mode: 'index', intersect: false},
-          plugins: {
-            legend: {
-              labels: {color: '#9ca3af', font: {family: "'IBM Plex Mono', monospace", size: 11}, boxWidth: 10, boxHeight: 10, padding: 16},
-            },
-            tooltip: {
-              backgroundColor: '#15171a',
-              borderColor: '#2a2d32',
-              borderWidth: 1,
-              titleColor: '#e8e9ea',
-              bodyColor: '#9ca3af',
-              titleFont: {family: "'IBM Plex Mono', monospace"},
-              bodyFont: {family: "'IBM Plex Mono', monospace"},
-              callbacks: {label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%'},
-            },
-          },
-          scales: {
-            x: {
-              ticks: {color: '#9ca3af', font: {family: "'IBM Plex Mono', monospace", size: 10}, maxTicksLimit: 8},
-              grid: {color: 'rgba(42,45,50,0.5)'},
-            },
-          },
-        };
-
-        new Chart(document.getElementById('chart-service'), {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [
-              {label: 'ML', data: data.daily.map(d => svc(d.ml)), borderColor: '#f06a00', ...shared},
-              {label: 'Baseline', data: data.daily.map(d => svc(d.baseline)), borderColor: '#9ca3af', ...shared},
-            ],
-          },
-          options: {
-            ...sharedOptions,
-            scales: {
-              ...sharedOptions.scales,
-              y: {
-                min: 90, max: 100,
-                ticks: {color: '#9ca3af', font: {family: "'IBM Plex Mono', monospace", size: 10}, callback: v => v + '%'},
-                grid: {color: 'rgba(42,45,50,0.5)'},
-              },
-            },
-          },
-        });
-
-        new Chart(document.getElementById('chart-waste'), {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [
-              {label: 'ML', data: data.daily.map(d => waste(d.ml)), borderColor: '#f06a00', ...shared},
-              {label: 'Baseline', data: data.daily.map(d => waste(d.baseline)), borderColor: '#9ca3af', ...shared},
-            ],
-          },
-          options: {
-            ...sharedOptions,
-            scales: {
-              ...sharedOptions.scales,
-              y: {
-                min: 0, max: 35,
-                ticks: {color: '#9ca3af', font: {family: "'IBM Plex Mono', monospace", size: 10}, callback: v => v + '%'},
-                grid: {color: 'rgba(42,45,50,0.5)'},
-              },
-            },
-          },
-        });
-
-        document.getElementById('findings').classList.remove('hidden');
-        document.getElementById('live-data').classList.remove('hidden');
-      } catch (e) { /* silently omit */}
-    })();
-  </script>
-  <script>
-    (async function () {
-      try {
-        const res = await fetch('https://raw.githubusercontent.com/DeanKuhn/kitchensync/master/data/weather_impact_results.json');
-        if (!res.ok) return;
-        const data = await res.json();
-
-        const buckets = [
-          {key: 'extreme_heat', label: 'Extreme heat'},
-          {key: 'extreme_cold', label: 'Extreme cold'},
-          {key: 'neutral', label: 'Neutral'},
-          {key: 'precip', label: 'Precipitation'},
-        ];
-
-        const tbody = document.getElementById('weather-body');
-        buckets.forEach((b, i) => {
-          const d = data[b.key];
-          const gap = d.service_level_gap_pp;
-          const gapWaste = d.baseline_waste_pct;
-          const gapColor = gap > 0.5 ? 'text-green-500' : gap < -0.1 ? 'text-red-400' : 'text-muted';
-          let gapWasteColor = 'text-muted';
-          if (gapWaste > 15) {gapWasteColor = 'text-red-400'}
-          const isLast = i === buckets.length - 1;
-          const tr = document.createElement('tr');
-          tr.className = isLast ? '' : 'border-b border-border';
-          tr.innerHTML = `
-            <td class="px-4 py-3 text-text">${b.label}</td>
-            <td class="px-4 py-3 text-muted text-right">${d.store_days}</td>
-            <td class="px-4 py-3 text-text text-right">${d.ml_service_level.toFixed(1)}%</td>
-            <td class="px-4 py-3 text-muted text-right">${d.baseline_service_level.toFixed(1)}%</td>
-            <td class="px-4 py-3 ${gapColor} text-right">${gap > 0 ? '+' : ''}${gap.toFixed(1)}pp</td>
-            <td class="px-4 py-3 text-text text-right">${d.ml_waste_pct.toFixed(1)}%</td>
-            <td class="px-4 py-3 ${gapWasteColor} text-right">${d.baseline_waste_pct.toFixed(1)}%</td>
-          `;
-          tbody.appendChild(tr);
-        });
-
-        document.getElementById('weather-results').classList.remove('hidden');
-      } catch (e) { /* silently omit */}
-    })();
-  </script>
 
 </body>
 
