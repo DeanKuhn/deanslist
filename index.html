@@ -124,7 +124,7 @@
           </span>
         </div>
         <h3 class="font-display text-base">Package Router</h3>
-        <p class="text-sm text-body mt-1">Genetic algorithm vehicle routing with time windows and constraints.</p>
+        <p class="text-sm text-body mt-1">Plans delivery routes for a fleet of trucks, balancing miles against deadlines.</p>
       </a>
 
     </div>
@@ -191,44 +191,6 @@
       <span>© 2027 deanslist.dev</span>
     </div>
   </footer>
-
-  <script>
-    const gh = 'https://raw.githubusercontent.com/DeanKuhn';
-
-    // Music Growth
-    fetch(`${gh}/music-growth-pipeline/main/data/pipeline_stats.json`)
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const el = document.getElementById('music-stats');
-        const s = d.summary;
-        el.innerHTML = `<span class="text-accent">${s.artist_count.toLocaleString()}</span> artists · ${s.weeks_tracked} weeks · smallest artists +${d.growth_by_size_quintile[0].median_pct_growth}% median growth`;
-        el.classList.remove('hidden');
-      })
-      .catch(() => { });
-
-    // KitchenSync
-    fetch(`${gh}/kitchensync/master/data/ab_results_v2.json`)
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const el = document.getElementById('ks-stats');
-        const c = d.cumulative;
-        el.innerHTML = `${c.days_run} days · <span class="text-text">${c.ml_avg_service_level.toFixed(1)}%</span> service level · ${c.ml_avg_waste_pct.toFixed(1)}% waste`;
-        el.classList.remove('hidden');
-      })
-      .catch(() => { });
-
-    // Package Router
-    fetch(`${gh}/ga-combined-routing-loading/main/data/ga_results.json`)
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const el = document.getElementById('pr-stats');
-        const p = d.parameters;
-        const s = d.summary;
-        el.innerHTML = `${p.packages} packages · ${p.trucks} trucks · ${Math.round(s.total_fleet_mileage)} mi · <span class="text-text">${s.deadline_violations} late</span>`;
-        el.classList.remove('hidden');
-      })
-      .catch(() => { });
-  </script>
 
 </body>
 
